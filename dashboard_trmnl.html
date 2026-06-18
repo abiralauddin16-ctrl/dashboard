@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard</title>
+<style>
+body {font-family: Arial, sans-serif; background: white; color: black; margin: 20px; max-width: 800px;}
+.section {margin-bottom: 30px; border-bottom: 1px solid #000; padding-bottom: 15px;}
+#clock {font-size: 48px; font-weight: bold;}
+#date {font-size: 20px;}
+</style>
+</head>
+<body>
+<div class="section">
+<div id="clock">00:00:00</div>
+<div id="date"></div>
+</div>
+
+<div class="section">
+<h2>Météo</h2>
+<iframe src="https://wttr.in/Paris?format=3" style="border:none;width:100%;height:40px;"></iframe>
+</div>
+
+<div class="section">
+<h2>Tâches</h2>
+<ul>
+<li>Réviser le brevet</li>
+<li>Lire 30 minutes</li>
+<li>Faire du sport</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>Spotify</h2>
+<iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M"
+width="100%" height="352" frameborder="0"></iframe>
+</div>
+
+<script>
+function updateClock() {
+ const now = new Date();
+ document.getElementById("clock").textContent = now.toLocaleTimeString('fr-FR');
+ document.getElementById("date").textContent = now.toLocaleDateString('fr-FR', {
+   weekday:'long', year:'numeric', month:'long', day:'numeric'
+ });
+}
+updateClock();
+setInterval(updateClock,1000);
+</script>
+</body>
+</html>
